@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Pennywise — Student Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">₹</span><span>pennywise</span></a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#transactions"><span>↕</span> Transactions</a>
+      <a class="nav-link" href="#budget"><span>◷</span> Monthly budget</a>
+      <a class="nav-link" href="#insights"><span>↗</span> Insights</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="quote-card"><span class="quote-icon">✦</span><p>Small savings today create bigger possibilities tomorrow.</p><small>YOUR MONEY NOTE</small></div>
+      <div class="profile"><div class="avatar">S</div><div><strong>Student space</strong><small>Personal dashboard</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="dashboard">
+    <header class="topbar">
+      <div><div class="eyebrow" id="today-label">YOUR PERSONAL FINANCE SPACE</div><h1>Good day<span class="wave"> ✨</span></h1><p class="muted">Understand your spending. Make every rupee count.</p></div>
+      <div class="top-actions"><div class="date-pill" id="date-display"></div><button class="primary-btn" id="add-top">＋ Add expense</button></div>
+    </header>
+
+    <section class="stats-grid" aria-label="Expense statistics">
+      <article class="stat-card"><div class="stat-top"><span>Spent this month</span><span class="stat-icon mint">↗</span></div><div class="stat-number"><span id="month-spent">₹0</span></div><p class="stat-foot" id="month-caption">Your spending so far</p></article>
+      <article class="stat-card"><div class="stat-top"><span>Monthly budget left</span><span class="stat-icon peach">◷</span></div><div class="stat-number"><span id="budget-left">₹0</span></div><p class="stat-foot" id="budget-caption">Set a budget to get started</p></article>
+      <article class="stat-card"><div class="stat-top"><span>Transactions</span><span class="stat-icon lilac">▤</span></div><div class="stat-number"><span id="transaction-count">0</span></div><p class="stat-foot">Recorded this month</p></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel transactions-panel" id="transactions">
+        <div class="panel-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Your transactions</h2></div><button class="text-btn" id="view-all">View all</button></div>
+        <div class="filters">
+          <input id="search-input" type="search" placeholder="Search expenses..." aria-label="Search expenses">
+          <select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Other</option></select>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th class="amount-head">AMOUNT</th><th></th></tr></thead><tbody id="transaction-list"></tbody></table>
+        </div>
+        <div id="empty-transactions" class="empty-state"><div class="empty-art">₹</div><h3>No expenses recorded</h3><p>Add your first expense to start understanding your spending.</p><button class="primary-btn" id="empty-add">＋ Add your first expense</button></div>
+      </div>
+
+      <div class="right-column">
+        <div class="panel budget-panel" id="budget">
+          <div class="panel-heading"><div><div class="eyebrow">SPENDING LIMIT</div><h2>Monthly budget</h2></div><button class="icon-btn" id="edit-budget" title="Edit budget">✎</button></div>
+          <div class="budget-total"><strong id="budget-total">₹5,000</strong><span>monthly limit</span></div>
+          <div class="progress-track"><div class="progress-fill" id="budget-progress"></div></div>
+          <div class="budget-meta"><span id="budget-used">₹0 used</span><span id="budget-percent">0%</span></div>
+          <div class="budget-note" id="budget-note">You're off to a fresh start. Add expenses to track your budget.</div>
+        </div>
+        <div class="panel insights-panel" id="insights">
+          <div class="panel-heading"><div><div class="eyebrow">WHERE IT GOES</div><h2>Spending by category</h2></div></div>
+          <div id="category-chart" class="category-chart"></div>
+          <div id="category-legend" class="category-legend"></div>
+          <div class="insight-note"><span>✦</span><p id="insight-message">Your spending insights will appear here.</p></div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer-note">Spend thoughtfully, learn continuously. <span>✳</span></footer>
+  </main>
+</div>
+
+<dialog id="expense-dialog" class="app-dialog">
+  <form id="expense-form">
+    <div class="dialog-heading"><div><div class="eyebrow">TRACK YOUR SPENDING</div><h2 id="dialog-title">Add an expense</h2></div><button type="button" class="close-btn" id="close-expense" aria-label="Close">×</button></div>
+    <label for="expense-title">Expense name</label><input id="expense-title" maxlength="48" placeholder="e.g. Lunch, Bus pass" required>
+    <div class="form-row"><div><label for="expense-amount">Amount (₹)</label><input id="expense-amount" type="number" min="1" step="0.01" placeholder="e.g. 120" required></div><div><label for="expense-category">Category</label><select id="expense-category"><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Other</option></select></div></div>
+    <label for="expense-date">Date</label><input id="expense-date" type="date" required>
+    <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancel-expense">Cancel</button><button class="primary-btn" type="submit">Save expense</button></div>
+  </form>
+</dialog>
+
+<dialog id="budget-dialog" class="app-dialog compact-dialog">
+  <form id="budget-form"><div class="dialog-heading"><div><div class="eyebrow">PLAN AHEAD</div><h2>Set monthly budget</h2></div><button type="button" class="close-btn" id="close-budget">×</button></div>
+  <label for="budget-input">Budget amount (₹)</label><input id="budget-input" type="number" min="1" step="1" required placeholder="e.g. 5000">
+  <p class="form-hint">Your budget is stored on this device and can be changed anytime.</p>
+  <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancel-budget">Cancel</button><button class="primary-btn" type="submit">Save budget</button></div></form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body></html>
